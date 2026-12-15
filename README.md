@@ -65,14 +65,13 @@ Addy Osmani 의 글 "Critical thinking when agents do the work" 를 바탕으로
 ## 글쓰기 스킬
 
 위 일곱 스킬이 내보내는 글과 커밋 문구를 다듬는 스킬입니다.
-humanizer 와 git-message 는 lanekeeper 플러그인에 있던 것을 1.1.0 에서 이 플러그인으로 옮겼습니다.
-1.2.0 부터 글 다듬기는 따로 설치하는 [chan-humanizer](https://github.com/holiday0726/chan-humanizer) 플러그인의 `chan-humanizer:chan-humanizer` 스킬을 씁니다.
-이 플러그인의 humanizer 는 1.1.x 와 맞추려고 남겨 두었고 다음 판에서 뺍니다.
+git-message 는 lanekeeper 플러그인에 있던 것을 1.1.0 에서 이 플러그인으로 옮겼습니다.
+글 다듬기는 따로 설치하는 [chan-humanizer](https://github.com/holiday0726/chan-humanizer) 플러그인의 `chan-humanizer:chan-humanizer` 스킬을 씁니다.
+1.1.x 에 들어 있던 humanizer 는 2.0.0 에서 뺐습니다.
 
 | 스킬 | 언제 쓰나 | 핵심 |
 |---|---|---|
 | [chan-humanizer](https://github.com/holiday0726/chan-humanizer)(따로 설치) | 사람이 읽는 글을 쓰거나 고칠 때 | AI 가 쓴 티를 지우고 글쓴이 말투로. 한국어 번역체 규칙 포함. 가운뎃점, 줄표, 화살표, 낱말 잇는 하이픈 금지 |
-| [humanizer](skills/humanizer/SKILL.md) | 쓰지 않음, 다음 판에서 삭제 | chan-humanizer 로 대체 |
 | [git-message](skills/git-message/SKILL.md) | 커밋, 머지, 태그, PR 문구를 쓸 때 | 제목 한 줄과 개조식 본문, 명사형 종결 |
 
 ## 공통 기준
@@ -85,7 +84,7 @@ humanizer 와 git-message 는 lanekeeper 플러그인에 있던 것을 1.1.0 에
 ## 설치
 
 Claude Code 플러그인으로 설치합니다.
-스킬 아홉 개, SessionStart 훅, git 문구 검사 훅(기본 꺼짐)이 함께 들어옵니다.
+스킬 여덟 개, SessionStart 훅, git 문구 검사 훅(기본 꺼짐)이 함께 들어옵니다.
 
 ```
 /plugin install addy-skills --marketplace holiday0726/Addy-skills
@@ -140,7 +139,6 @@ claude plugin validate --strict .
 ## 출처
 
 - Addy Osmani, "Critical thinking when agents do the work"
-- `skills/humanizer`: [blader/humanizer](https://github.com/blader/humanizer), MIT, `skills/humanizer/LICENSE`
 
 ## 라이선스
 
