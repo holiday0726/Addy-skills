@@ -64,12 +64,15 @@ Addy Osmani 의 글 "Critical thinking when agents do the work" 를 바탕으로
 
 ## 글쓰기 스킬
 
-위 일곱 스킬이 내보내는 글과 커밋 문구를 다듬는 스킬 둘입니다.
-lanekeeper 플러그인에 있던 것을 1.1.0 에서 이 플러그인으로 옮겼습니다.
+위 일곱 스킬이 내보내는 글과 커밋 문구를 다듬는 스킬입니다.
+humanizer 와 git-message 는 lanekeeper 플러그인에 있던 것을 1.1.0 에서 이 플러그인으로 옮겼습니다.
+1.2.0 부터 글 다듬기는 따로 설치하는 [chan-humanizer](https://github.com/holiday0726/chan-humanizer) 플러그인의 `chan-humanizer:chan-humanizer` 스킬을 씁니다.
+이 플러그인의 humanizer 는 1.1.x 와 맞추려고 남겨 두었고 다음 판에서 뺍니다.
 
 | 스킬 | 언제 쓰나 | 핵심 |
 |---|---|---|
-| [humanizer](skills/humanizer/SKILL.md) | 사람이 읽는 글을 쓰거나 고칠 때 | AI 가 쓴 티(대비 구문, 한 줄 마무리, 세 개 나열, 줄표)를 지우고 글쓴이 말투로. 가운뎃점, 줄표, 화살표, 낱말 잇는 하이픈 금지 |
+| [chan-humanizer](https://github.com/holiday0726/chan-humanizer)(따로 설치) | 사람이 읽는 글을 쓰거나 고칠 때 | AI 가 쓴 티를 지우고 글쓴이 말투로. 한국어 번역체 규칙 포함. 가운뎃점, 줄표, 화살표, 낱말 잇는 하이픈 금지 |
+| [humanizer](skills/humanizer/SKILL.md) | 쓰지 않음, 다음 판에서 삭제 | chan-humanizer 로 대체 |
 | [git-message](skills/git-message/SKILL.md) | 커밋, 머지, 태그, PR 문구를 쓸 때 | 제목 한 줄과 개조식 본문, 명사형 종결 |
 
 ## 공통 기준
@@ -77,7 +80,7 @@ lanekeeper 플러그인에 있던 것을 1.1.0 에서 이 플러그인으로 옮
 - 에이전트의 도움을 받아도 결과를 설명할 수 없다면 이미 책임을 넘긴 것입니다.
 - 되돌리기 쉬운 일은 가볍게, 다른 사람이 결과를 감당하는 일은 끝까지 점검합니다.
 - 모든 스킬은 사람이 읽는 글을 내보냅니다.
-  그래서 humanizer 스킬 적용, 가운뎃점과 줄표와 화살표 금지, 낱말을 잇는 하이픈 금지, 문장마다 줄바꿈을 기본으로 넣었습니다.
+  그래서 chan-humanizer 스킬 적용, 가운뎃점과 줄표와 화살표 금지, 낱말을 잇는 하이픈 금지, 문장마다 줄바꿈을 기본으로 넣었습니다.
 
 ## 설치
 
@@ -93,6 +96,13 @@ Claude Code 플러그인으로 설치합니다.
 ```
 /plugin marketplace add holiday0726/Addy-skills
 /plugin install addy-skills@addy-skills
+```
+
+사람이 읽는 글을 다듬는 chan-humanizer 는 따로 설치합니다.
+설치하지 않으면 스킬들이 글 다듬기를 건너뜁니다.
+
+```
+/plugin install chan-humanizer --marketplace holiday0726/chan-humanizer
 ```
 
 스킬 이름은 `addy-skills:agent-oversight` 처럼 앞에 플러그인 이름이 붙습니다.
